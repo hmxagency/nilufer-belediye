@@ -1,0 +1,1569 @@
+/* Nilüfer Belediyesi Kurumsal Kimlik CSS v2026
+    Design: Premium Professional
+*/
+
+:root {
+  --nb-dark: #0f172a;
+  --nb-blue: #1e40af;
+  --nb-accent: #3b82f6;
+  --nb-gray: #64748b;
+  --nb-light: #f8fafc;
+  --nb-white: #ffffff;
+  --transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  --container-width: 1200px;
+}
+
+/* Base Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  outline: none;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  /* Soft Mesh Gradient Arka Plan */
+  background-color: #fcfdfe;
+  background-image: radial-gradient(
+      at 0% 0%,
+      rgba(59, 130, 246, 0.05) 0px,
+      transparent 50%
+    ),
+    radial-gradient(at 100% 0%, rgba(30, 64, 175, 0.05) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(59, 130, 246, 0.05) 0px, transparent 50%),
+    radial-gradient(at 0% 100%, rgba(30, 64, 175, 0.05) 0px, transparent 50%);
+  background-attachment: fixed; /* Sayfa kaysa da arka plan sabit kalır, derinlik katar */
+  color: var(--nb-dark);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Navigation */
+.nav-container {
+  padding: 24px 0;
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 1000;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.05);
+  transition: var(--transition);
+}
+
+.nav-content {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 40px;
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+}
+
+.logo-text {
+  font-weight: 800;
+  font-size: 1.4rem;
+  letter-spacing: -1px;
+  color: var(--nb-dark);
+}
+
+.logo-sub {
+  font-size: 0.75rem;
+  color: var(--nb-accent);
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-top: -2px;
+}
+
+.menu {
+  display: flex;
+  align-items: center;
+  gap: 35px;
+}
+
+.menu a {
+  text-decoration: none;
+  color: var(--nb-dark);
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: var(--transition);
+  opacity: 0.8;
+}
+
+.menu a:hover {
+  opacity: 1;
+  color: var(--nb-blue);
+}
+
+.cta-minimal {
+  border: 2px solid var(--nb-dark);
+  padding: 10px 24px !important;
+  border-radius: 8px;
+  margin-left: 10px;
+}
+
+.cta-minimal:hover {
+  background: var(--nb-dark);
+  color: var(--nb-white) !important;
+}
+
+/* ===========================
+header mobil
+    =========================== */
+.mobile-menu-btn {
+  display: none; /* Desktopta gizle */
+  flex-direction: column;
+  gap: 6px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 5px;
+  z-index: 1001;
+}
+
+.mobile-menu-btn span {
+  width: 28px;
+  height: 2px;
+  background-color: var(--nb-dark);
+  transition: 0.3s;
+}
+
+/* --- MOBİL RESPONSIVE (BREAKPOINT) --- */
+@media (max-width: 1024px) {
+  .mobile-menu-btn {
+    display: flex; /* Mobilde göster */
+  }
+
+  .menu {
+    position: fixed;
+    top: 0;
+    right: -100%; /* Menü başta gizli */
+    width: 80%;
+    height: 100vh;
+    background: var(--nb-white);
+    flex-direction: column;
+    justify-content: center;
+    gap: 40px;
+    box-shadow: -10px 0 30px rgba(0, 0, 0, 0.1);
+    transition: 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* Menü açıldığında gelecek olan sınıf */
+  .menu.active {
+    right: 0;
+  }
+
+  .nav-content {
+    padding: 15px 25px;
+  }
+
+  .menu a {
+    font-size: 1.2rem; /* Mobilde daha büyük dokunma alanı */
+  }
+}
+
+/* Hamburger Animasyonu (Açıkken X olması için) */
+.mobile-menu-btn.active span:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+.mobile-menu-btn.active span:nth-child(2) {
+  opacity: 0;
+}
+.mobile-menu-btn.active span:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+/* --- Hero Premium Section --- */
+
+.hero-premium {
+  position: relative;
+  height: 100vh;
+  min-height: 700px;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--nb-dark);
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+/* Video Background Handling */
+.video-wrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.hero-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.6) contrast(1.1); /* Videoyu daha dramatik ve kurumsal yapar */
+}
+
+.video-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    135deg,
+    rgba(15, 23, 42, 0.9) 0%,
+    rgba(15, 23, 42, 0.4) 50%,
+    rgba(15, 23, 42, 0.8) 100%
+  );
+  z-index: 2;
+}
+
+/* Content Layout */
+.hero-inner {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  max-width: var(--container-width);
+  padding: 0 2rem;
+  text-align: left;
+  color: var(--nb-white);
+  animation: fadeInUp 1.2s ease-out forwards;
+}
+
+/* Badge Style */
+.badge {
+  display: inline-block;
+  padding: 0.6rem 1.2rem;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 100px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+  color: var(--nb-accent);
+}
+
+/* Typography Details */
+.hero-inner h1 {
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  line-height: 1.1;
+  font-weight: 800;
+  margin-bottom: 1.5rem;
+  letter-spacing: -0.02em;
+}
+
+.gradient-text {
+  background: linear-gradient(to right, #ffffff, var(--nb-accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+}
+
+.hero-inner p {
+  font-size: clamp(1.1rem, 1.5vw, 1.25rem);
+  max-width: 600px;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.8);
+  margin-bottom: 3rem;
+  font-weight: 300;
+}
+
+/* Button & Actions */
+.action-group {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.btn-dark {
+  padding: 1.2rem 2.5rem;
+  background-color: var(--nb-white);
+  color: var(--nb-dark);
+  border: none;
+  border-radius: 4px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.btn-dark:hover {
+  transform: translateY(-3px);
+  background-color: var(--nb-accent);
+  color: var(--nb-white);
+}
+
+.btn-outline-white {
+  padding: 1.2rem 2.5rem;
+  background: transparent;
+  color: var(--nb-white);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 4px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.btn-outline-white:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--nb-white);
+  transform: translateY(-3px);
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+Aşko, Hero section bir web sitesinin "vitrinidir". Mobilde bu alanın devasa başlıklarla dağılması veya butonların birbirine girmesi kurumsal imajı zedeler.
+
+Verdiğin CSS'i temel alarak, mobilde tipografiyi optimize eden, butonları parmak dostu (touch-friendly) hale getiren ve video/içerik dengesini kuran "Mobile First" dokunuşlarını ekliyorum.
+
+CSS
+
+/* --- Hero Premium Mobile Responsive CSS --- */
+
+@media (max-width: 1024px) {
+  .hero-premium {
+    height: auto;
+    min-height: 100vh; /* Mobilde de tam ekran kalsın ama içerik taşarsa uzasın */
+    padding-top: 80px; /* Navigasyon için yer açıyoruz */
+    padding-bottom: 60px;
+    display: flex;
+    align-items: center; /* İçeriği dikeyde ortala */
+  }
+
+  .hero-inner {
+    text-align: center; /* Mobilde merkezli hizalama her zaman daha kurumsal ve dengeli durur */
+    padding: 0 1.5rem;
+  }
+
+  /* Badge mobilde biraz daha küçük ve kibar */
+  .badge {
+    font-size: 0.75rem;
+    padding: 0.5rem 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  /* Başlık mobilde okunabilirliği korumalı */
+  .hero-inner h1 {
+    font-size: 2.5rem; /* Clamp zaten yardımcı olur ama burada sabitlemek daha güvenli */
+    line-height: 1.2;
+    margin-bottom: 1.2rem;
+  }
+
+  .hero-inner p {
+    font-size: 1.05rem;
+    margin: 0 auto 2.5rem; /* Ortalamak için auto margin */
+    max-width: 100%; /* Metnin yanlardan çok sıkışmasını engelle */
+    line-height: 1.6;
+  }
+
+  /* Butonlar mobilde alt alta gelmeli (Action Group) */
+  .action-group {
+    flex-direction: column;
+    gap: 1rem;
+    width: 100%;
+    max-width: 320px; /* Butonların çok yayılmaması için */
+    margin: 0 auto;
+  }
+
+  .btn-dark, 
+  .btn-outline-white {
+    width: 100%; /* Mobilde tam genişlik (Full-width) butonlar daha iyi UX sağlar */
+    padding: 1rem 2rem;
+    font-size: 0.95rem;
+    text-align: center;
+    justify-content: center;
+  }
+
+  /* Video Overlay mobilde biraz daha koyu olabilir (Yazı okunabilirliği için) */
+  .video-overlay {
+    background: linear-gradient(
+      to bottom,
+      rgba(15, 23, 42, 0.8) 0%,
+      rgba(15, 23, 42, 0.6) 50%,
+      rgba(15, 23, 42, 0.9) 100%
+    );
+  }
+}
+
+/* Küçük telefonlar için ekstra ince ayar (iPhone SE vb.) */
+@media (max-width: 380px) {
+  .hero-inner h1 {
+    font-size: 2rem;
+  }
+  
+  .hero-inner p {
+    font-size: 0.95rem;
+  }
+}
+
+/* ===========================
+    Stats Section
+    =========================== */
+/* Stats Section */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  max-width: var(--container-width);
+  margin: -60px auto 100px; /* Hero'nun üzerine hafifçe bindirerek trend görünüm sağlar */
+  padding: 60px 20px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 30px;
+  gap: 20px;
+  box-shadow: 0 30px 60px rgba(15, 23, 42, 0.08);
+  position: relative;
+  z-index: 10;
+}
+
+.stat-item {
+  text-align: center;
+  padding: 30px;
+  transition: var(--transition);
+  position: relative;
+}
+
+/* Stat Item'lar arasına ince ayırıcı çizgiler (sadece desktopta) */
+.stat-item:not(:last-child) {
+  border-right: 1px solid rgba(15, 23, 42, 0.05);
+}
+
+.stat-icon {
+  width: 75px;
+  height: 75px;
+  background: var(--nb-light);
+  color: var(--nb-blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+  border-radius: 16px;
+  font-size: 2rem;
+  transition: var(--transition);
+}
+
+.stat-item:hover .stat-icon {
+  background: var(--nb-blue);
+  color: var(--nb-white);
+  transform: translateY(-5px) rotate(5deg);
+}
+
+.stat-item .number {
+  font-size: 3rem;
+  font-weight: 800;
+  display: block;
+  color: var(--nb-dark);
+  letter-spacing: -1.5px;
+  margin-bottom: 5px;
+  /* Sayıların daha dikkat çekici olması için */
+  background: linear-gradient(180deg, var(--nb-dark) 60%, var(--nb-blue));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.stat-item .label {
+  color: var(--nb-gray);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+}
+
+/* --- Stats Grid Mobile Responsive CSS --- */
+
+@media (max-width: 992px) {
+  .stats-grid {
+    /* 3 sütundan tek sütuna düşüyoruz */
+    grid-template-columns: 1fr; 
+    
+    /* Mobilde Hero'nun üzerine binme payını azaltıyoruz ki içerik kaybolmasın */
+    margin: -40px 20px 60px; 
+    padding: 40px 20px;
+    
+    /* Kenar yuvarlatma mobilde biraz daha yumuşak olabilir */
+    border-radius: 24px;
+    gap: 0; /* Boşluğu 0 yapıp border-bottom ile yöneteceğiz */
+  }
+
+  .stat-item {
+    padding: 40px 20px;
+  }
+
+  /* Desktop'taki dikey çizgileri iptal edip yatay çizgiler ekliyoruz */
+  .stat-item:not(:last-child) {
+    border-right: none;
+    border-bottom: 1px solid rgba(15, 23, 42, 0.05);
+  }
+
+  /* Sayıların boyutunu mobilde biraz optimize edelim */
+  .stat-item .number {
+    font-size: 2.8rem;
+    letter-spacing: -1px;
+  }
+
+  /* İkon boyutunu mobilde biraz küçültelim ki ekranı çok kaplamasın */
+  .stat-icon {
+    width: 60px;
+    height: 60px;
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+  }
+
+  .stat-item .label {
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+  }
+}
+
+/* Ekstra küçük ekranlar için (Genişlik 480px altı) */
+@media (max-width: 480px) {
+  .stats-grid {
+    margin-top: -30px; /* Daha az binme */
+    padding: 30px 15px;
+  }
+
+  .stat-item .number {
+    font-size: 2.4rem;
+  }
+}
+
+/* ===========================
+    Content Block Section
+    =========================== */
+/* Content Block */
+.content-block {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: var(--container-width);
+  margin: 100px auto;
+  padding: 0 40px;
+  gap: 80px;
+}
+
+.text-side {
+  flex: 1;
+}
+
+.sub-title {
+  display: block;
+  color: var(--nb-accent);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.text-side h2 {
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  color: var(--nb-dark);
+  line-height: 1.2;
+  margin-bottom: 1.5rem;
+  font-weight: 800;
+}
+
+.text-side p {
+  color: var(--nb-gray);
+  line-height: 1.8;
+  font-size: 1.1rem;
+  margin-bottom: 2rem;
+}
+
+/* Feature List Style */
+.feature-list {
+  list-style: none;
+  padding: 0;
+}
+
+.feature-list li {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 1rem;
+  color: var(--nb-dark);
+  font-weight: 600;
+  font-size: 1rem;
+  transition: var(--transition);
+}
+
+.feature-list li i {
+  color: var(--nb-accent);
+  font-size: 1.2rem;
+}
+
+.feature-list li:hover {
+  transform: translateX(10px);
+  color: var(--nb-blue);
+}
+
+/* Image Side & Abstract Box Animation */
+.image-side {
+  flex: 1;
+  position: relative;
+}
+
+.abstract-box {
+  position: relative;
+  width: 100%;
+  height: 500px;
+  border-radius: 40px;
+  /* Hafif yamuk duruş trend bir görünüm katar */
+  transform: perspective(1000px) rotateY(-5deg);
+  transition: var(--transition);
+}
+
+.abstract-box:hover {
+  transform: perspective(1000px) rotateY(0deg);
+}
+
+.main-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 40px;
+  box-shadow: 30px 30px 80px rgba(0, 0, 0, 0.1);
+}
+
+/* Floating Card (Zenginlik Katan Detay) */
+.floating-card {
+  position: absolute;
+  bottom: -30px;
+  left: -30px;
+  background: var(--nb-white);
+  padding: 30px;
+  border-radius: 24px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  animation: float 4s ease-in-out infinite;
+}
+
+.card-number {
+  display: block;
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--nb-blue);
+}
+
+.card-text {
+  font-size: 0.9rem;
+  color: var(--nb-gray);
+  font-weight: 600;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+/* Zikzak Mantığı */
+.content-block.reverse {
+  flex-direction: row-reverse;
+}
+
+/* Reverse durumunda görsel animasyonunu ve kart yönünü düzeltelim */
+.content-block.reverse .abstract-box {
+  transform: perspective(1000px) rotateY(5deg); /* Ters yöne eğim */
+}
+
+.content-block.reverse .abstract-box:hover {
+  transform: perspective(1000px) rotateY(0deg);
+}
+
+.content-block.reverse .floating-card {
+  left: auto;
+  right: -30px; /* Kartı diğer köşeye alıyoruz */
+}
+
+/* Görsel tarafına kurumsal bir dekorasyon (Opsiyonel) */
+.image-side::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border: 2px solid var(--nb-accent);
+  border-radius: 40px;
+  top: 20px;
+  left: 20px;
+  z-index: -1;
+  opacity: 0.1;
+}
+
+.content-block.reverse .image-side::before {
+  left: -20px;
+}
+
+/* --- Content Block Mobile Responsive CSS --- */
+
+@media (max-width: 992px) {
+  .content-block, 
+  .content-block.reverse {
+    /* Mobilde zikzak yapıyı iptal edip hepsini standart dikey sıraya sokuyoruz */
+    flex-direction: column; 
+    text-align: center;
+    margin: 60px auto;
+    padding: 0 25px;
+    gap: 50px; /* Görsel ve yazı arasını biraz daralttık */
+  }
+
+  .text-side {
+    width: 100%;
+    order: 1; /* Yazı her zaman önce gelsin */
+  }
+
+  .image-side {
+    width: 100%;
+    order: 2; /* Görsel sonra gelsin */
+    padding-bottom: 40px; /* Floating card için yer açalım */
+  }
+
+  .text-side h2 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+  }
+
+  .text-side p {
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  /* Liste öğelerini mobilde merkezleyelim */
+  .feature-list li {
+    justify-content: center;
+    text-align: left; /* İkon ve yazı yan yana kalsın ama blok merkezde olsun */
+    font-size: 0.95rem;
+  }
+
+  .feature-list li:hover {
+    transform: none; /* Mobilde yana kayma UX'i bozabilir, iptal ettik */
+  }
+
+  /* Görsel kutusundaki 3D efektleri mobilde sıfırlıyoruz (Ekran taşmasını önler) */
+  .abstract-box,
+  .content-block.reverse .abstract-box {
+    height: 350px; /* Mobilde daha makul bir yükseklik */
+    transform: none !important; /* Yamuk duruşu iptal ettik */
+    border-radius: 24px;
+  }
+
+  .main-img {
+    border-radius: 24px;
+  }
+
+  /* Floating Card mobilde tam ortada veya daha kibar durmalı */
+  .floating-card,
+  .content-block.reverse .floating-card {
+    bottom: -20px;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%); /* Yatayda tam ortaladık */
+    padding: 20px;
+    min-width: 180px;
+    border-radius: 16px;
+  }
+
+  .card-number {
+    font-size: 1.8rem;
+  }
+
+  .card-text {
+    font-size: 0.8rem;
+  }
+
+  /* Arkadaki dekoratif border mobilde çok kalabalık yapmasın, gizleyebiliriz veya küçültebiliriz */
+  .image-side::before {
+    display: none; /* Daha temiz bir mobil görünüm için gizledik */
+  }
+}
+
+/* Tablet/Büyük Telefonlar için küçük bir dokunuş */
+@media (min-width: 768px) and (max-width: 992px) {
+  .abstract-box {
+    height: 450px;
+    width: 80%;
+    margin: 0 auto;
+  }
+}
+
+/* ===========================
+    Services & News Section
+    =========================== */
+
+/* --- Services Slider Premium - Full Version --- */
+
+.services-slider-premium {
+  padding: 60px 0;
+  background-color: var(--nb-light);
+  overflow: hidden; /* Kart gölgelerinin kesilmemesi için dikkatli yönetilmeli */
+  position: relative;
+}
+
+/* Başlık ve Navigasyonun Hizalanması */
+.section-top {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 24px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end; /* Başlık ve butonlar alt tabanda hizalı */
+}
+
+.section-header .sub-title {
+  display: block;
+  color: var(--nb-accent);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2.5px;
+  font-size: 0.8rem;
+  margin-bottom: 12px;
+}
+
+.section-header h2 {
+  font-size: clamp(2rem, 3.5vw, 2.8rem);
+  color: var(--nb-dark);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+/* Navigasyon Butonları */
+.slider-nav {
+  display: flex;
+  gap: 12px;
+}
+
+.nav-btn {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(15, 23, 42, 0.1);
+  background: var(--nb-white);
+  color: var(--nb-dark);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-btn:hover {
+  background: var(--nb-dark);
+  color: var(--nb-white);
+  border-color: var(--nb-dark);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(15, 23, 42, 0.15);
+}
+
+.nav-btn:active {
+  transform: translateY(0);
+}
+
+/* Slider Track & Container */
+.slider-wrapper {
+  padding: 0 40px; /* Kenarlardan nefes alsın */
+  max-width: calc(var(--container-width) + 80px);
+  margin: 0 auto;
+}
+
+.slider-track {
+  display: flex;
+  gap: 30px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  padding: 20px 0 60px; /* Alt boşluk gölge için */
+
+  /* Scrollbar Gizleme */
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.slider-track::-webkit-scrollbar {
+  display: none;
+}
+
+/* Premium Kart Tasarımı */
+.service-card-modern {
+  flex: 0 0 calc(33.333% - 20px); /* Masaüstü 3'lü dizilim */
+  min-width: 350px;
+  background: var(--nb-white);
+  padding: 16px;
+  border-radius: 32px;
+  border: 1px solid rgba(15, 23, 42, 0.04);
+  box-shadow: 0 15px 35px rgba(15, 23, 42, 0.03);
+  scroll-snap-align: start;
+  transition: var(--transition);
+  display: flex;
+  flex-direction: column;
+}
+
+.service-card-modern:hover {
+  transform: translateY(-12px);
+  border-color: rgba(59, 130, 246, 0.2);
+  box-shadow: 0 40px 70px rgba(15, 23, 42, 0.1);
+}
+
+/* İkon Tasarımı */
+.icon-box {
+  width: 65px;
+  height: 65px;
+  background: #f1f5f9;
+  color: var(--nb-blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 20px;
+  font-size: 1.8rem;
+  margin-bottom: 30px;
+  transition: var(--transition);
+}
+
+.service-card-modern:hover .icon-box {
+  background: var(--nb-blue);
+  color: var(--nb-white);
+  transform: rotate(-8deg) scale(1.1);
+}
+
+/* Kart İçerik Yazıları */
+.service-card-modern h3 {
+  font-size: 1.5rem;
+  color: var(--nb-dark);
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+.service-card-modern p {
+  color: var(--nb-gray);
+  line-height: 1.7;
+  font-size: 1.05rem;
+  margin-bottom: 30px;
+}
+
+/* Link/Buton Stili */
+.learn-more {
+  margin-top: auto;
+  text-decoration: none;
+  color: var(--nb-dark);
+  font-weight: 700;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: color 0.3s ease;
+}
+
+.learn-more i {
+  font-size: 0.85rem;
+  transition: transform 0.3s ease;
+}
+
+.service-card-modern:hover .learn-more {
+  color: var(--nb-accent);
+}
+
+.service-card-modern:hover .learn-more i {
+  transform: translateX(8px);
+}
+
+/* --- Services Slider Mobile Responsive CSS --- */
+
+@media (max-width: 992px) {
+  .services-slider-premium {
+    padding: 60px 0;
+  }
+
+  .section-top {
+    flex-direction: column; /* Başlık ve okları alt alta al */
+    align-items: flex-start; /* Sola yasla */
+    gap: 24px;
+    padding: 0 25px;
+    margin-bottom: 40px;
+  }
+
+  /* Mobilde okları biraz küçültelim veya isteğe bağlı gizleyebilirsin */
+  .slider-nav {
+    display: flex; /* Eğer tamamen parmakla kaydırılsın istersen display: none yapabilirsin */
+    gap: 10px;
+  }
+
+  .nav-btn {
+    width: 45px;
+    height: 45px;
+    font-size: 0.9rem;
+  }
+
+  .slider-wrapper {
+    padding: 0 20px; /* Mobilde taşma hissi için padding'i azalttık */
+    max-width: 100%;
+  }
+
+  .slider-track {
+    gap: 20px; /* Kartlar arası boşluğu mobilde daralttık */
+    padding-bottom: 40px; /* Alt gölge için alan */
+    
+    /* Mobilde kaydırma hissini iyileştirme */
+    -webkit-overflow-scrolling: touch; 
+  }
+
+  /* Kartların Mobildeki Genişliği */
+  .service-card-modern {
+    /* Mobilde ekranın %85'ini kaplasın ki sağdaki kartın ucu görünsün */
+    flex: 0 0 85%; 
+    min-width: 280px; 
+    padding: 30px; /* İç boşluğu biraz daralttık */
+    border-radius: 24px;
+  }
+
+  .service-card-modern:hover {
+    transform: translateY(-5px); /* Mobilde hover çok agresif olmamalı */
+  }
+
+  /* İkon ve Metin Boyutları */
+  .icon-box {
+    width: 55px;
+    height: 55px;
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+  }
+
+  .service-card-modern h3 {
+    font-size: 1.3rem;
+  }
+
+  .service-card-modern p {
+    font-size: 0.95rem;
+    margin-bottom: 20px;
+  }
+}
+
+/* Küçük telefonlar için (iPhone SE tarzı) */
+@media (max-width: 480px) {
+  .service-card-modern {
+    flex: 0 0 88%; /* Daha da genişletelim */
+    padding: 25px;
+  }
+  
+  .section-header h2 {
+    font-size: 1.8rem;
+  }
+}
+
+/* ===========================
+    News Section
+    =========================== */
+.news-section-premium {
+  background-color: var(--nb-white);
+}
+
+.news-section-premium .container {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Üst Başlık ve Link Alanı */
+.news-section-premium .section-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 60px;
+}
+
+.view-all-link {
+  color: var(--nb-blue);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid rgba(30, 64, 175, 0.1);
+  transition: var(--transition);
+}
+
+.view-all-link:hover {
+  gap: 15px;
+  border-color: var(--nb-blue);
+}
+
+/* Haber Grid Sistemi */
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+}
+
+/* Haber Kartı Tasarımı */
+.news-card {
+  background: var(--nb-white);
+  border-radius: 24px;
+  overflow: hidden;
+  transition: var(--transition);
+  border: 1px solid rgba(15, 23, 42, 0.05);
+}
+
+.news-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 30px 60px rgba(15, 23, 42, 0.08);
+}
+
+/* Resim Alanı */
+.news-image {
+  position: relative;
+  height: 260px;
+  overflow: hidden;
+}
+
+.news-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.news-card:hover .news-image img {
+  transform: scale(1.1);
+}
+
+.news-category {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  background: var(--nb-white);
+  color: var(--nb-dark);
+  padding: 6px 14px;
+  border-radius: 100px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* İçerik Alanı */
+.news-content {
+  padding: 30px;
+}
+
+.news-meta {
+  margin-bottom: 15px;
+}
+
+.news-meta .date {
+  font-size: 0.85rem;
+  color: var(--nb-gray);
+  font-weight: 500;
+}
+
+.news-content h3 {
+  font-size: 1.35rem;
+  color: var(--nb-dark);
+  font-weight: 700;
+  line-height: 1.4;
+  margin-bottom: 15px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2; /* Başlığı 2 satırla sınırla */
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.news-content p {
+  font-size: 1rem;
+  color: var(--nb-gray);
+  line-height: 1.6;
+  margin-bottom: 25px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3; /* Özeti 3 satırla sınırla */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.read-more {
+  font-weight: 700;
+  color: var(--nb-dark);
+  text-decoration: none;
+  font-size: 0.95rem;
+  position: relative;
+  transition: var(--transition);
+}
+
+.read-more::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 20px;
+  height: 2px;
+  background: var(--nb-accent);
+  transition: var(--transition);
+}
+
+.news-card:hover .read-more {
+  color: var(--nb-accent);
+}
+
+.news-card:hover .read-more::after {
+  width: 100%;
+}
+
+/* --- News Section Mobile Responsive CSS --- */
+
+@media (max-width: 1024px) {
+  .news-section-premium {
+    padding: 80px 0; /* Mobilde biraz daha az dikey boşluk */
+  }
+
+  .news-section-premium .section-top {
+    flex-direction: column; /* Başlık ve "Tümünü Gör" linkini alt alta al */
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 40px;
+  }
+
+  .news-grid {
+    /* 3 sütundan tek sütuna düşür */
+    grid-template-columns: 1fr; 
+    gap: 30px; /* Kartlar arası dikey boşluk */
+  }
+
+  /* Kart yüksekliğini mobilde kontrol altına alalım */
+  .news-image {
+    height: 220px; /* Mobilde biraz daha alçak bir görsel alanı */
+  }
+
+  .news-content {
+    padding: 25px; /* İç boşluğu biraz daralt */
+  }
+
+  .news-content h3 {
+    font-size: 1.25rem; /* Başlık boyutunu hafif küçült */
+    margin-bottom: 10px;
+  }
+
+  .news-content p {
+    font-size: 0.95rem;
+    margin-bottom: 20px;
+    /* Mobilde açıklamayı 2 satıra düşürebiliriz çok uzamasın diye */
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+  }
+
+  .news-card:hover {
+    transform: translateY(-5px); /* Mobilde hover etkisi daha yumuşak olmalı */
+  }
+
+  .view-all-link {
+    font-size: 0.9rem;
+    padding-bottom: 5px;
+  }
+}
+
+/* Küçük telefonlar için (iPhone SE vb.) */
+@media (max-width: 480px) {
+  .news-section-premium {
+    padding: 60px 0;
+  }
+
+  .news-image {
+    height: 200px;
+  }
+
+  .news-content {
+    padding: 20px;
+  }
+
+  .news-category {
+    top: 15px;
+    left: 15px;
+    font-size: 0.7rem;
+    padding: 4px 10px;
+  }
+}
+
+/* ===========================
+    Footer Section
+    =========================== */
+
+.footer-premium {
+  background-color: var(--nb-dark);
+  color: var(--nb-white);
+  padding-top: 100px;
+  font-family: "Inter", sans-serif;
+}
+
+.footer-premium .container {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1.5fr;
+  gap: 60px;
+  padding-bottom: 80px;
+}
+
+/* Logo & About Section */
+.footer-logo {
+  margin-bottom: 25px;
+}
+
+.footer-logo-text {
+  display: block;
+  font-size: 1.8rem;
+  font-weight: 900;
+  letter-spacing: 2px;
+  line-height: 1;
+}
+
+.logo-sub {
+  font-size: 0.8rem;
+  font-weight: 400;
+  letter-spacing: 5px;
+  color: var(--nb-accent);
+}
+
+.footer-about {
+  color: rgba(255, 255, 255, 0.6);
+  line-height: 1.8;
+  margin-bottom: 30px;
+  font-size: 0.95rem;
+}
+
+/* Sosyal Medya İkonları */
+.social-links {
+  display: flex;
+  gap: 15px;
+  text-decoration: none;
+}
+
+.social-links a {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--nb-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  transition: var(--transition);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  text-decoration: none;
+}
+
+.social-links a:hover {
+  background: var(--nb-accent);
+  border-color: var(--nb-accent);
+  transform: translateY(-5px);
+}
+
+/* Başlıklar ve Linkler */
+.footer-column h4 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 30px;
+  position: relative;
+}
+
+.footer-column h4::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -10px;
+  width: 30px;
+  height: 2px;
+  background: var(--nb-accent);
+}
+
+.footer-links {
+  list-style: none;
+  padding: 0;
+  text-decoration: none;
+}
+
+.footer-links li {
+  margin-bottom: 15px;
+  text-decoration: none;
+}
+
+.footer-links a {
+  color: rgba(255, 255, 255, 0.6);
+  text-decoration: none;
+  transition: 0.3s;
+  font-size: 0.95rem;
+}
+
+.footer-links a:hover {
+  color: var(--nb-white);
+  padding-left: 8px;
+}
+
+/* İletişim Bilgileri */
+.contact-info {
+  list-style: none;
+  padding: 0;
+}
+
+.contact-info li {
+  display: flex;
+  gap: 15px;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 20px;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.contact-info i {
+  color: var(--nb-accent);
+  margin-top: 5px;
+}
+
+/* Footer Alt Kısım */
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 30px 0;
+}
+
+.footer-bottom-flex {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 0.85rem;
+}
+
+.bottom-links {
+  display: flex;
+  gap: 25px;
+}
+
+.bottom-links a {
+  color: rgba(255, 255, 255, 0.4);
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.bottom-links a:hover {
+  color: var(--nb-white);
+}
+
+/* --- Footer Premium Mobile Responsive CSS --- */
+
+@media (max-width: 1024px) {
+  .footer-premium {
+    padding-top: 60px; /* Mobilde üst boşluğu biraz daralttık */
+  }
+
+  .footer-premium .container {
+    padding: 0 25px;
+  }
+
+  .footer-grid {
+    /* 4 sütun yerine 2 sütunlu yapıya geçiyoruz (Tablet modu) */
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px;
+    padding-bottom: 60px;
+  }
+}
+
+@media (max-width: 768px) {
+  .footer-grid {
+    /* Telefondaysa her şey tek sütun ve alt alta */
+    grid-template-columns: 1fr;
+    text-align: center; /* Mobilde her şeyi merkezlemek daha şık durur */
+    gap: 50px;
+  }
+
+  /* Logoyu ve sosyal medyayı merkezlemek için */
+  .footer-logo, 
+  .social-links {
+    justify-content: center;
+    align-items: center;
+  }
+
+  .footer-about {
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* Başlık altındaki çizgiyi (after) mobilde ortalayalım */
+  .footer-column h4::after {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  /* İletişim bilgilerindeki ikonları ve metni dikeyde ortalayalım */
+  .contact-info li {
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* Footer en alt kısım (Copyright alanı) */
+  .footer-bottom-flex {
+    flex-direction: column; /* Yazılar alt alta gelsin */
+    gap: 20px;
+    text-align: center;
+  }
+
+  .bottom-links {
+    justify-content: center;
+    gap: 15px;
+  }
+
+  .footer-links a:hover {
+    padding-left: 0; /* Mobilde yana kayma efektini iptal edebiliriz, merkezleme bozulmasın */
+    color: var(--nb-white);
+  }
+}
+
+/* Çok küçük ekranlar için yazı boyutu ayarı */
+@media (max-width: 480px) {
+  .footer-logo-text {
+    font-size: 1.5rem;
+  }
+  
+  .footer-column h4 {
+    font-size: 1rem;
+  }
+}
